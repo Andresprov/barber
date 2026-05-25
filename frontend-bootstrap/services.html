@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookcita - Servicios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <div class="page-backdrop"></div>
+        <div class="page-frame">
+            <section class="dashboard-shell">
+                <aside class="dashboard-sidebar">
+                    <div class="sidebar-brand">
+                        <div class="sidebar-mark"><span>B</span></div>
+                        <div>
+                            <span class="text-muted">Bookcita</span>
+                            <h2>Barbería</h2>
+                        </div>
+                    </div>
+                    <nav class="sidebar-nav">
+                        <a class="nav-link" href="home.html" data-page="home"><i class="fas fa-home"></i> Inicio</a>
+                        <a class="nav-link customer-only" href="appointments.html" data-page="appointments"><i class="fas fa-calendar-check"></i> Mis Citas</a>
+                        <a class="nav-link barber-only d-none" href="appointments.html" data-page="appointments"><i class="fas fa-calendar-check"></i> Citas</a>
+                        <a class="nav-link" href="services.html" data-page="services"><i class="fas fa-cut"></i> Servicios</a>
+                        <a class="nav-link" href="profile.html" data-page="profile"><i class="fas fa-user"></i> Perfil</a>
+                    </nav>
+                    <button class="btn btn-logout mt-auto" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</button>
+                </aside>
+                <div class="dashboard-panel">
+                    <main class="dashboard-main">
+                        <header class="dashboard-header">
+                            <div>
+                                <span class="eyebrow">Servicios</span>
+                                <h2>Hola, <span id="username"></span></h2>
+                                <p>Explora todos los servicios activos disponibles.</p>
+                            </div>
+                            <div class="header-actions">
+                                <button class="btn btn-cta barber-only d-none" type="button" onclick="openServiceModal()">Nuevo Servicio</button>
+                                <button class="btn btn-secondary customer-only" type="button" onclick="window.location.href='home.html'">Volver al inicio</button>
+                            </div>
+                        </header>
+                        <section class="section-block barber-only d-none">
+                            <div class="section-header">
+                                <div>
+                                    <h3>Gestión de Servicios</h3>
+                                    <p class="text-muted">Administra los servicios de la barbería.</p>
+                                </div>
+                            </div>
+                            <div id="services-admin-list" class="cards-row"></div>
+                        </section>
+                        <section class="section-block">
+                            <div class="section-header">
+                                <div>
+                                    <h3>Servicios</h3>
+                                    <p class="text-muted">Todos los servicios activos disponibles.</p>
+                                </div>
+                            </div>
+                            <div id="services-list" class="cards-row"></div>
+                        </section>
+                    </main>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="service-modal" class="modal-overlay d-none">
+        <div class="appointment-modal-card">
+            <button type="button" class="close-modal" onclick="closeServiceModal()"><i class="fas fa-times"></i></button>
+            <div class="card-brand">
+                <div class="brand-icon"><i class="fas fa-cut"></i></div>
+                <div>
+                    <p class="brand-pretitle">GESTIÓN</p>
+                    <h1 class="brand-title" id="service-modal-title">Nuevo Servicio</h1>
+                </div>
+            </div>
+            <form id="service-form" onsubmit="event.preventDefault(); saveService();">
+                <input type="hidden" id="service-id" value="">
+                <div class="form-floating mb-3">
+                    <input type="text" id="service-name" class="form-control" placeholder="Nombre del servicio" required>
+                    <label for="service-name">Nombre del servicio</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <textarea id="service-description" class="form-control" placeholder="Descripción" style="height: 100px"></textarea>
+                    <label for="service-description">Descripción</label>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-6">
+                        <div class="form-floating">
+                            <input type="number" step="0.01" min="0" id="service-price" class="form-control" placeholder="Precio" required>
+                            <label for="service-price">Precio ($)</label>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="form-floating">
+                            <input type="number" min="1" id="service-duration" class="form-control" placeholder="Duración" required>
+                            <label for="service-duration">Duración (min)</label>
+                        </div>
+                    </div>
+                </div>
+                <button id="service-form-submit" type="submit" class="btn btn-primary btn-lg w-100">Crear Servicio</button>
+                <div id="service-form-error" class="alert alert-danger mt-3 d-none" role="alert"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
